@@ -35,7 +35,7 @@ export const CONTACT_INFO = {
  */
 export const BOOKING_FORM: { endpoint: string; accessKey: string } = {
     endpoint: "https://api.web3forms.com/submit",
-    accessKey: "78b0502d-b1e9-43c4-9b6d-9d29988cd262",
+    accessKey: "ec0b5b58-02e8-4404-a11b-f3bec2e6f9af",
 };
 
 export const SOCIAL_LINKS = {
