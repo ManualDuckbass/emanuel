@@ -1,15 +1,10 @@
-import { CONTACT_INFO, SITE_CONFIG, SOCIAL_LINKS } from "@/lib/config";
+import { SITE_CONFIG, SOCIAL_LINKS } from "@/lib/config";
 
 export function Footer() {
     return (
         <footer className="py-8 bg-black text-neutral-500 text-center text-sm border-t border-white/5">
             <div className="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-                <div className="flex flex-col md:items-start gap-2">
-                    <span className="uppercase tracking-widest text-xs">&copy; {new Date().getFullYear()} {SITE_CONFIG.name}</span>
-                    <span className="text-neutral-400">
-                        Programmed with ❤️ by <a href={`mailto:${CONTACT_INFO.developer.email}`} className="hover:text-white transition-colors font-medium text-white">{CONTACT_INFO.developer.name}</a>
-                    </span>
-                </div>
+                <span className="uppercase tracking-widest text-xs">&copy; {new Date().getFullYear()} {SITE_CONFIG.name}</span>
 
                 <div className="flex items-center gap-6">
                     <a href="/impressum" className="hover:text-white transition-colors text-xs uppercase tracking-widest mr-4">
