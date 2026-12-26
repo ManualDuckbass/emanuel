@@ -39,17 +39,18 @@ export function Contact() {
         setStatus("sending");
         setCopied(false);
         try {
+            // Form data instead of JSON: the browser then sends it without a CORS preflight request
+            const request = new FormData();
+            request.append("access_key", BOOKING_FORM.accessKey);
+            request.append("subject", subject);
+            request.append("from_name", "Manual Duckbass Webseite");
+            // Lets Emanuel answer the visitor directly
+            request.append("replyto", value("email"));
+            Object.entries(fields).forEach(([label, text]) => request.append(label, text));
+
             const response = await fetch(BOOKING_FORM.endpoint, {
                 method: "POST",
-                headers: { "Content-Type": "application/json", Accept: "application/json" },
-                body: JSON.stringify({
-                    access_key: BOOKING_FORM.accessKey,
-                    subject,
-                    from_name: "Manual Duckbass Webseite",
-                    // Lets Emanuel answer the visitor directly
-                    replyto: value("email"),
-                    ...fields,
-                }),
+                body: request,
                 signal: AbortSignal.timeout(20000),
             });
             if (!response.ok) throw new Error(`Booking request failed: ${response.status}`);
