@@ -29,6 +29,15 @@ export const CONTACT_INFO = {
     }
 } as const;
 
+/**
+ * Web3Forms delivers booking requests to the inbox the key was created for.
+ * The access key is public by design: https://docs.web3forms.com/getting-started/faq
+ */
+export const BOOKING_FORM: { endpoint: string; accessKey: string } = {
+    endpoint: "https://api.web3forms.com/submit",
+    accessKey: "",
+};
+
 export const SOCIAL_LINKS = {
     instagram: "https://www.instagram.com/emanuelduckbass?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
     soundcloud: "https://soundcloud.com/manualduckbass-267698168/tracks",
