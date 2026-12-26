@@ -1,4 +1,3 @@
-import { SITE_CONFIG, CONTACT_INFO } from "@/lib/config";
 
 export const metadata = {
     title: "Impressum",
@@ -165,22 +164,6 @@ export default function ImpressumPage() {
                         <p className="leading-relaxed mt-4">
                             Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren
                             vor einer Verbraucherschlichtungsstelle teilzunehmen.
-                        </p>
-                    </section>
-
-                    {/* Website Development */}
-                    <section className="pt-8 border-t border-neutral-800">
-                        <h2 className="text-2xl font-bold text-white mb-4">
-                            Website-Entwicklung
-                        </h2>
-                        <p className="leading-relaxed">
-                            Programmiert mit ❤️ von{" "}
-                            <a
-                                href={`mailto:${CONTACT_INFO.developer.email}`}
-                                className="text-white hover:underline font-medium"
-                            >
-                                {CONTACT_INFO.developer.name}
-                            </a>
                         </p>
                     </section>
                 </div>

@@ -23,10 +23,6 @@ export const SITE_CONFIG = {
 
 export const CONTACT_INFO = {
     email: "ManualDuckbass@hotmail.com",
-    developer: {
-        name: "Marvin",
-        email: "bloemarv@outlook.com"
-    }
 } as const;
 
 /**
