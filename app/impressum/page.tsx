@@ -120,7 +120,8 @@ export default function ImpressumPage() {
                             personenbezogene Daten erhoben werden, erfolgt dies – soweit
                             möglich – stets auf freiwilliger Basis. Diese Daten werden ohne
                             Ihre ausdrückliche Zustimmung nicht an Dritte weitergegeben.
-                            Für das Booking-Formular gilt der folgende Absatz.
+                            Für das Booking-Formular und die Spotify-Playlist gelten die folgenden
+                            Absätze.
                         </p>
 
                         <h3 className="text-xl font-semibold text-white mt-6 mb-2">
@@ -135,6 +136,27 @@ export default function ImpressumPage() {
                             anderem in Indien und den USA statt. Wir verwenden die Angaben nur, um
                             Ihre Anfrage zu beantworten. Alternativ können Sie uns direkt per
                             E-Mail schreiben.
+                        </p>
+
+                        <h3 className="text-xl font-semibold text-white mt-6 mb-2">
+                            Spotify-Playlist
+                        </h3>
+                        <p className="leading-relaxed">
+                            Auf der Startseite können Sie eine Playlist von Spotify anhören. Der
+                            Player wird erst geladen, wenn Sie ihn per Klick öffnen. Dann baut Ihr
+                            Browser eine Verbindung zu Spotify (Spotify AB, Schweden) auf. Spotify
+                            erhält dabei unter anderem Ihre IP-Adresse und Browserdaten und kann
+                            Cookies setzen. Sind Sie bei Spotify angemeldet, kann Spotify den Besuch
+                            Ihrem Konto zuordnen. Mehr dazu in der{" "}
+                            <a
+                                href="https://www.spotify.com/de/legal/privacy-policy/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-white hover:underline"
+                            >
+                                Datenschutzerklärung von Spotify
+                            </a>
+                            .
                         </p>
                         <p className="leading-relaxed mt-4">
                             Wir weisen darauf hin, dass die Datenübertragung im Internet (z. B.

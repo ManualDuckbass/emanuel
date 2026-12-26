@@ -3,6 +3,7 @@
 import { Navbar } from "@/components/ui/navbar";
 import { Hero } from "@/components/ui/hero";
 import { Discography } from "@/components/ui/discography";
+import { Playlist } from "@/components/ui/playlist";
 import { About } from "@/components/ui/about";
 import { Contact } from "@/components/ui/contact";
 import { Footer } from "@/components/ui/footer";
@@ -13,6 +14,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Discography />
+      <Playlist />
       <About />
       <Contact />
       <Footer />
