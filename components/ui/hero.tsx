@@ -110,7 +110,7 @@ export function Hero() {
                     transition={{ duration: 1.5, delay: 1.5 }}
                     className="text-lg md:text-2xl text-neutral-300 max-w-2xl mx-auto leading-relaxed font-light tracking-wide"
                 >
-                    House · Tech House · Techno<br />
+                    Tech House · Techno · Dubstep<br />
                     <span className="text-white/60">Driving beats. Deep grooves. Long nights.</span>
                 </motion.p>
 

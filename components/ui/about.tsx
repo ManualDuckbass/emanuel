@@ -64,7 +64,7 @@ export function About() {
                     </h2>
 
                     <p className="text-lg md:text-xl text-neutral-400 leading-relaxed">
-                        Ich bin Manual Duckbass. Seit 4 Jahren bringe ich mit House, Tech House und Techno energiegeladene Vibes an die Decks, gespickt mit kreativen Mashups und immer abgestimmt auf die Energie der Tanzfläche. Buchbar für Events, Clubs und Veranstaltungen.
+                        Ich bin Manual Duckbass. Seit 4 Jahren bringe ich mit Tech House, Techno und Dubstep energiegeladene Vibes an die Decks, gespickt mit kreativen Mashups und immer abgestimmt auf die Energie der Tanzfläche. Buchbar für Events, Clubs und Veranstaltungen.
                     </p>
                 </motion.div>
 
