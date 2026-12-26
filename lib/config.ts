@@ -39,6 +39,11 @@ export const SOCIAL_LINKS = {
     soundcloud: "https://soundcloud.com/manualduckbass-267698168/tracks",
 } as const;
 
+export const SPOTIFY_PLAYLIST = {
+    /** The part after /playlist/ in the Spotify link */
+    id: "5dkDe9vcGvm75LQUt8KQXm",
+} as const;
+
 export const RELEASES = {
     latest: {
         title: "Tech House Set #2",
