@@ -113,7 +113,7 @@ export default function ImpressumPage() {
                     </section>
 
                     {/* Datenschutz (Kurzinfo) */}
-                    <section>
+                    <section id="datenschutz">
                         <h2 className="text-2xl font-bold text-white mb-4">Datenschutz</h2>
                         <p className="leading-relaxed">
                             Die Nutzung dieser Website ist in der Regel ohne Angabe
@@ -121,6 +121,21 @@ export default function ImpressumPage() {
                             personenbezogene Daten erhoben werden, erfolgt dies – soweit
                             möglich – stets auf freiwilliger Basis. Diese Daten werden ohne
                             Ihre ausdrückliche Zustimmung nicht an Dritte weitergegeben.
+                            Für das Booking-Formular gilt der folgende Absatz.
+                        </p>
+
+                        <h3 className="text-xl font-semibold text-white mt-6 mb-2">
+                            Booking-Formular
+                        </h3>
+                        <p className="leading-relaxed">
+                            Wenn Sie das Booking-Formular absenden, werden Ihre Angaben (Name,
+                            E-Mail-Adresse, Datum, Ort, Art des Events und Nachricht) über den
+                            Dienst Web3Forms per E-Mail an uns übermittelt. Web3Forms speichert
+                            die Anfrage und kann dabei auch IP-Adresse, Browserkennung, Zeitpunkt
+                            und die aufrufende Seite erfassen. Die Verarbeitung findet unter
+                            anderem in Indien und den USA statt. Wir verwenden die Angaben nur, um
+                            Ihre Anfrage zu beantworten. Alternativ können Sie uns direkt per
+                            E-Mail schreiben.
                         </p>
                         <p className="leading-relaxed mt-4">
                             Wir weisen darauf hin, dass die Datenübertragung im Internet (z. B.

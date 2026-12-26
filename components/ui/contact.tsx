@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CONTACT_INFO } from "@/lib/config";
+import { BOOKING_FORM, CONTACT_INFO } from "@/lib/config";
 
 const FIELD = "mt-2 block h-14 w-full rounded-xl border border-white/40 bg-neutral-950 px-4 text-lg text-white [color-scheme:dark] focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-white";
 const SECONDARY_BUTTON = "inline-flex h-12 items-center justify-center rounded-full border border-white px-6 font-bold transition-colors hover:bg-white hover:text-black";
@@ -11,33 +11,55 @@ interface Mail {
     body: string;
 }
 
+type Status = "idle" | "sending" | "sent" | "failed";
+
 export function Contact() {
+    const [status, setStatus] = useState<Status>("idle");
     const [mail, setMail] = useState<Mail | null>(null);
     const [copied, setCopied] = useState(false);
 
-    // There is no server behind the form: it opens the visitor's mail app with everything filled in.
-    // Visitors without a mail app get the finished text to send through Gmail or any other mailbox.
-    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        const data = new FormData(e.currentTarget);
+        if (status === "sending") return;
+
+        const form = e.currentTarget;
+        const data = new FormData(form);
         const value = (key: string) => String(data.get(key) ?? "").trim();
         const date = value("date") ? value("date").split("-").reverse().join(".") : "noch offen";
         const subject = `Booking-Anfrage: ${value("type")}, ${date}`;
-        const body = [
-            `Name: ${value("name")}`,
-            `E-Mail: ${value("email")}`,
-            `Datum: ${date}`,
-            `Ort: ${value("place")}`,
-            `Art des Events: ${value("type")}`,
-            "",
-            value("message"),
-        ].join("\n").trim();
+        const fields = {
+            Name: value("name"),
+            "E-Mail": value("email"),
+            Datum: date,
+            Ort: value("place"),
+            "Art des Events": value("type"),
+            Nachricht: value("message") || "keine",
+        };
 
-        setMail({ subject, body });
+        setStatus("sending");
         setCopied(false);
-        // Mail links need CRLF line breaks (RFC 6068)
-        const mailBody = body.replace(/\r?\n/g, "\r\n");
-        window.location.href = `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
+        try {
+            const response = await fetch(BOOKING_FORM.endpoint, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Accept: "application/json" },
+                body: JSON.stringify({
+                    access_key: BOOKING_FORM.accessKey,
+                    subject,
+                    from_name: "Manual Duckbass Webseite",
+                    // Lets Emanuel answer the visitor directly
+                    replyto: value("email"),
+                    ...fields,
+                }),
+                signal: AbortSignal.timeout(20000),
+            });
+            if (!response.ok) throw new Error(`Booking request failed: ${response.status}`);
+            form.reset();
+            setStatus("sent");
+        } catch {
+            // Keep the request usable: the visitor can still send it from their own mailbox
+            setMail({ subject, body: Object.entries(fields).map(([label, text]) => `${label}: ${text}`).join("\n") });
+            setStatus("failed");
+        }
     };
 
     const mailText = mail ? `An: ${CONTACT_INFO.email}\nBetreff: ${mail.subject}\n\n${mail.body}` : "";
@@ -94,19 +116,25 @@ export function Contact() {
                         </select>
                     </label>
                     <label className="min-w-0 sm:col-span-2" htmlFor="booking-message">Nachricht
-                        {/* Some mail apps cut off very long mail links */}
                         <textarea id="booking-message" name="message" rows={4} maxLength={1000} className={`${FIELD} h-auto py-3`} />
                     </label>
-                    <button type="submit" className="h-14 rounded-full bg-white px-8 text-lg font-bold text-black transition-colors hover:bg-neutral-200 sm:col-span-2">
-                        Anfrage per E-Mail schreiben
+                    <button type="submit" disabled={status === "sending"} className="h-14 rounded-full bg-white px-8 text-lg font-bold text-black transition-colors hover:bg-neutral-200 disabled:opacity-60 sm:col-span-2">
+                        {status === "sending" ? "Wird gesendet …" : "Anfrage senden"}
                     </button>
 
+                    <p className="text-sm font-normal text-neutral-400 sm:col-span-2">
+                        Deine Angaben werden über den Dienst Web3Forms per E-Mail an mich geschickt. Mehr dazu unter{" "}
+                        <a href="/impressum#datenschutz" className="underline hover:text-white">Datenschutz</a>.
+                    </p>
+
                     <div role="status" className="min-w-0 font-normal sm:col-span-2">
-                        {mail && (
+                        {status === "sent" && (
+                            <p className="text-lg font-bold">Danke! Deine Anfrage ist raus. Ich melde mich per E-Mail bei dir.</p>
+                        )}
+                        {status === "failed" && mail && (
                             <div className="space-y-4">
                                 <p>
-                                    Dein Mailprogramm sollte sich jetzt öffnen. Dort musst du nur noch auf Senden drücken.
-                                    Es öffnet sich nichts? Dann schick die Anfrage so ab:
+                                    Das hat leider nicht geklappt. Versuch es noch einmal oder schick die Anfrage selbst per E-Mail:
                                 </p>
                                 <div className="flex flex-wrap gap-3">
                                     <a href={gmailUrl} target="_blank" rel="noopener noreferrer" className={SECONDARY_BUTTON}>
