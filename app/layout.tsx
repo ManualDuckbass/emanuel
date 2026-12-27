@@ -3,7 +3,7 @@ import { Outfit } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { cn } from "@/lib/utils";
-import { SITE_CONFIG } from "@/lib/config";
+import { SITE_CONFIG, SOCIAL_LINKS } from "@/lib/config";
 import { Analytics } from "@vercel/analytics/next";
 
 const outfit = Outfit({
@@ -61,17 +61,18 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MusicGroup",
   name: SITE_CONFIG.name,
-  genre: ["Tech House", "Electronic Music"],
+  genre: ["Tech House", "Techno", "Dubstep"],
   description: SITE_CONFIG.description,
   url: SITE_CONFIG.url,
   sameAs: [
-    "https://soundcloud.com/manualduckbass",
-    "https://instagram.com/manualduckbass",
+    SOCIAL_LINKS.soundcloud,
+    SOCIAL_LINKS.instagram,
   ],
   member: {
     "@type": "Person",
     name: SITE_CONFIG.name,
     jobTitle: "DJ & Producer",
+    homeLocation: { "@type": "City", name: "Detmold" },
   },
 };
 

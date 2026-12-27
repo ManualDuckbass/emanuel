@@ -84,7 +84,7 @@ export function Contact() {
                 <div className="min-w-0 space-y-6">
                     <h2 className="font-heading text-4xl font-bold uppercase md:text-6xl">Booking</h2>
                     <p className="max-w-md text-lg leading-relaxed text-neutral-400 md:text-xl">
-                        Für Clubs, Events und Veranstaltungen. Sag kurz, wann und wo, dann melde ich mich bei dir.
+                        Für Clubs, Events und Veranstaltungen in Detmold und Umgebung. Sag kurz, wann und wo, dann melde ich mich bei dir.
                     </p>
                     <a
                         href={`mailto:${CONTACT_INFO.email}`}

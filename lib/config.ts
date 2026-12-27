@@ -5,8 +5,8 @@
 
 export const SITE_CONFIG = {
     name: "Manual Duckbass",
-    title: "Manual Duckbass | Tech House DJ",
-    description: "Offizieller Webauftritt von DJ Manual Duckbass. Tech House neu definiert. Treibe den Beat. Fühle die Nacht.",
+    title: "DJ in Detmold | Manual Duckbass",
+    description: "Manual Duckbass, DJ aus Detmold für Clubs, Events und private Feiern. Tech House, Techno und Dubstep. Jetzt reinhören und direkt anfragen.",
     url: "https://manuelduckbass.com",
     locale: "de_DE",
     keywords: [
@@ -16,6 +16,7 @@ export const SITE_CONFIG = {
         "Producer",
         "Electronic Music",
         "Tech House",
+        "DJ Detmold",
         "DJ Germany",
         "Tech House Producer"
     ],
