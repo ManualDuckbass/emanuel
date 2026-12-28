@@ -63,6 +63,7 @@ export const RELEASES = {
         {
             title: "Coming Soon",
             label: "Demnächst",
+            date: "16. Januar 2027",
             image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000",
             soundcloudUrl: "",
             published: false
