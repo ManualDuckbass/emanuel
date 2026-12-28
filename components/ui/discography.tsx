@@ -128,7 +128,7 @@ export function Discography() {
                         <motion.article
                             key={index}
                             variants={item}
-                            className={`${release.published ? "min-h-[14rem]" : "min-h-[11rem]"} md:min-h-0 relative group overflow-hidden rounded-3xl bg-neutral-900 shadow-xl cursor-pointer`}
+                            className="min-h-[14rem] md:min-h-0 relative group overflow-hidden rounded-3xl bg-neutral-900 shadow-xl cursor-pointer"
                             whileHover={{ scale: 1.03 }}
                             transition={{ duration: 0.4, ease: "easeOut" }}
                             onClick={() => {
@@ -189,6 +189,11 @@ export function Discography() {
                                 <h3 className="text-2xl md:text-3xl font-black font-heading uppercase tracking-tight leading-none drop-shadow-2xl text-white">
                                     {release.title}
                                 </h3>
+                                {"date" in release && (
+                                    <p className="mt-2 text-base md:text-lg font-bold text-white">
+                                        {release.date}
+                                    </p>
+                                )}
                             </div>
 
 
