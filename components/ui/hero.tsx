@@ -3,6 +3,8 @@ import { ChevronDown } from "lucide-react";
 import { motion, useMotionValue, useTransform } from "framer-motion";
 import Beams from "@/components/Beams";
 import { useRef } from "react";
+import { usePlayer } from "@/context/player-context";
+import { RELEASES } from "@/lib/config";
 import type { Variants } from "framer-motion";
 
 // Magnetic Button Component for internal use
@@ -62,22 +64,27 @@ const charVariants: Variants = {
 };
 
 export function Hero() {
+    const { play } = usePlayer();
+
     return (
-        <section className="relative h-screen w-full flex items-center justify-center overflow-hidden bg-black">
+        <section className="relative min-h-[100svh] py-20 md:py-0 [@media(max-height:500px)]:!py-20 w-full flex items-center justify-center overflow-hidden bg-black">
             {/* Wave Background */}
             <div className="absolute inset-0 z-0" aria-hidden="true">
                 <Beams />
             </div>
 
+            {/* Darkens the beams on small screens so the text stays readable */}
+            <div className="absolute inset-0 z-10 bg-black/45 md:hidden" aria-hidden="true" />
+
             {/* Content */}
-            <div className="relative z-20 flex flex-col items-center text-center px-4 max-w-6xl mx-auto space-y-12">
+            <div className="relative z-20 flex flex-col items-center text-center px-4 max-w-6xl mx-auto space-y-8 md:space-y-12 [@media(max-height:500px)]:!space-y-5">
                 <motion.div
                     initial={{ opacity: 0, y: -50 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 1 }}
                     className="space-y-2"
                 >
-                    <span className="text-xs md:text-sm uppercase tracking-[0.5em] text-neutral-500 font-heading font-black">
+                    <span className="text-xs md:text-sm uppercase tracking-[0.3em] md:tracking-[0.5em] text-neutral-300 md:text-neutral-500 font-heading font-black">
                         Offizielle Website
                     </span>
                 </motion.div>
@@ -86,7 +93,7 @@ export function Hero() {
                     initial="hidden"
                     animate="visible"
                     variants={titleVariants}
-                    className="text-6xl md:text-9xl font-black font-heading text-white uppercase tracking-tighter leading-[0.85] perspective-1000"
+                    className="text-[clamp(3rem,16.5vw,6rem)] md:text-9xl [@media(max-height:500px)]:!text-7xl font-black font-heading text-white uppercase tracking-tighter leading-[0.85] perspective-1000"
                 >
                     <div className="flex justify-center overflow-hidden">
                         {"MANUAL".split("").map((char, i) => (
@@ -97,7 +104,7 @@ export function Hero() {
                     </div>
                     <div className="flex justify-center overflow-hidden">
                         {"DUCKBASS".split("").map((char, i) => (
-                            <motion.span key={i} variants={charVariants} className="text-neutral-500 inline-block origin-bottom">
+                            <motion.span key={i} variants={charVariants} className="text-neutral-400 md:text-neutral-500 inline-block origin-bottom">
                                 {char}
                             </motion.span>
                         ))}
@@ -119,9 +126,9 @@ export function Hero() {
                     initial={{ opacity: 0, y: 50 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 1, delay: 2, type: "spring" }}
-                    className="flex flex-col md:flex-row gap-6 pt-8 items-center"
+                    className="flex flex-col md:flex-row gap-6 pt-2 md:pt-8 items-center"
                 >
-                    <MagneticButton className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-lg font-black font-heading uppercase tracking-widest bg-white text-black hover:bg-neutral-200 px-10 h-16 hover:scale-110 transition-transform">
+                    <MagneticButton onClick={() => play(RELEASES.latest)} className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-base md:text-lg font-black font-heading uppercase tracking-widest bg-white text-black hover:bg-neutral-200 px-8 h-14 md:px-10 md:h-16 hover:scale-110 transition-transform">
                         Neuer Release
                     </MagneticButton>
                 </motion.div>
@@ -132,7 +139,7 @@ export function Hero() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 3, duration: 1 }}
-                className="absolute bottom-12 left-0 w-full flex justify-center z-20 bg-transparent"
+                className="absolute bottom-6 md:bottom-12 left-0 w-full flex [@media(max-height:600px)]:hidden justify-center z-20 bg-transparent"
             >
                 <motion.div
                     animate={{ y: [0, 10, 0] }}

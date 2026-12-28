@@ -65,14 +65,14 @@ export function Playlist() {
     const { id } = SPOTIFY_PLAYLIST;
 
     return (
-        <section id="playlist" className="relative z-10 bg-black px-4 py-24 text-white">
-            <div className="mx-auto max-w-7xl space-y-16">
+        <section id="playlist" className="relative z-10 bg-black px-4 py-20 text-white md:py-24">
+            <div className="mx-auto max-w-7xl space-y-8 md:space-y-16">
                 <motion.div
                     initial={{ opacity: 0, x: -50 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.8 }}
-                    className="flex flex-col items-end justify-between border-b border-neutral-800 pb-8 md:flex-row"
+                    className="flex flex-col items-start justify-between gap-2 border-b border-neutral-800 pb-6 md:flex-row md:items-end md:pb-8"
                 >
                     <h2 className="font-heading text-5xl font-black uppercase tracking-tighter md:text-8xl">Playlist</h2>
                     <span className="mb-2 font-mono text-sm uppercase tracking-widest text-neutral-500">Auf Spotify</span>
@@ -117,7 +117,7 @@ export function Playlist() {
                         </p>
                     </div>
 
-                    <div className="relative flex min-h-[420px] items-center justify-center overflow-hidden p-4 sm:p-10">
+                    <div className="relative flex min-h-[340px] sm:min-h-[420px] items-center justify-center overflow-hidden p-4 sm:p-10">
                         <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_35%)] lg:[mask-image:linear-gradient(to_right,transparent,black_45%)]">
                             <Record spinning={open} />
                         </div>

@@ -51,9 +51,9 @@ export function PersistentPlayer() {
                 animate={
                     isMinimized
                         ? {
-                            width: "320px",
+                            width: "min(320px, calc(100vw - 2rem))",
                             height: "auto",
-                            bottom: "2rem",
+                            bottom: "calc(1rem + env(safe-area-inset-bottom))",
                             right: "auto",
                             top: "auto",
                             left: "50%",
@@ -68,7 +68,7 @@ export function PersistentPlayer() {
                         } // Minimized styles
                         : {
                             width: "100%",
-                            maxWidth: "48rem",
+                            maxWidth: "min(48rem, calc(100vw - 2rem))",
                             height: "auto",
                             top: "50%",
                             left: "50%",
@@ -98,7 +98,7 @@ export function PersistentPlayer() {
                 <div className="relative flex flex-col h-full">
 
                     {/* Header */}
-                    <div className={`flex items-center justify-between border-b border-white/5 bg-gradient-to-r from-neutral-900 via-neutral-800 to-neutral-900 ${isMinimized ? 'p-1.5 px-3' : 'p-6 md:p-8'}`}>
+                    <div className={`flex items-center justify-between border-b border-white/5 bg-gradient-to-r from-neutral-900 via-neutral-800 to-neutral-900 ${isMinimized ? 'p-1.5 px-3' : 'p-4 pl-5 md:p-8 [@media(max-height:500px)]:p-3 [@media(max-height:500px)]:pl-5'}`}>
                         <div className="flex items-center gap-3 overflow-hidden">
                             {/* Tiny Cover for Minimized */}
                             {isMinimized && (
@@ -120,7 +120,8 @@ export function PersistentPlayer() {
                             {/* Minimize/Maximize Button */}
                             <button
                                 onClick={isMinimized ? maximize : minimize}
-                                className="p-2 rounded-full hover:bg-white/10 transition-colors group"
+                                className="p-3 md:p-2 rounded-full hover:bg-white/10 transition-colors group"
+                                aria-label={isMinimized ? "Player vergrößern" : "Player verkleinern"}
                                 title={isMinimized ? "Expand" : "Minimize"}
                             >
                                 {isMinimized ? (
@@ -133,7 +134,8 @@ export function PersistentPlayer() {
                             {/* Close Button */}
                             <button
                                 onClick={close}
-                                className="p-2 rounded-full hover:bg-white/10 transition-colors group"
+                                className="p-3 md:p-2 rounded-full hover:bg-white/10 transition-colors group"
+                                aria-label="Player schließen"
                                 title="Close Player"
                             >
                                 <X className={`text-neutral-400 group-hover:text-white ${isMinimized ? 'w-4 h-4' : 'w-6 h-6'}`} />
@@ -142,11 +144,12 @@ export function PersistentPlayer() {
                     </div>
 
                     {/* Iframe Container - Hidden or styled differently based on state if needed, but we keep it mounted to persist audio */}
-                    <div className={`relative bg-black/50 transition-all duration-300 ${isMinimized ? 'h-0 opacity-0 overflow-hidden' : 'p-6 md:p-8'}`}>
+                    <div className={`relative bg-black/50 transition-all duration-300 ${isMinimized ? 'h-0 opacity-0 overflow-hidden' : 'p-4 md:p-8 [@media(max-height:500px)]:p-3'}`}>
                         <div className="rounded-xl overflow-hidden shadow-lg border border-white/5 bg-black">
                             <iframe
                                 width="100%"
                                 height="300"
+                                className="h-[min(300px,50svh)]"
                                 scrolling="no"
                                 frameBorder="no"
                                 allow="autoplay"
@@ -166,7 +169,7 @@ export function PersistentPlayer() {
 
                     {/* Footer - Maximized Only */}
                     {!isMinimized && (
-                        <div className="relative p-4 md:p-6 bg-neutral-900 border-t border-white/5 flex justify-center">
+                        <div className="relative p-4 md:p-6 [@media(max-height:500px)]:p-3 bg-neutral-900 border-t border-white/5 flex justify-center">
                             <a
                                 href={activeRelease.soundcloudUrl}
                                 target="_blank"

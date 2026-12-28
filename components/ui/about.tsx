@@ -18,8 +18,8 @@ export function About() {
     }, []);
 
     return (
-        <section id="about" className="relative min-h-screen py-24 bg-black text-white overflow-hidden">
-            <div className="container mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center gap-12">
+        <section id="about" className="relative md:min-h-screen py-20 md:py-24 bg-black text-white overflow-hidden">
+            <div className="container mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center gap-10 md:gap-12">
 
                 {/* Image Side */}
                 <motion.div
@@ -27,9 +27,9 @@ export function About() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
                     transition={{ duration: 0.8 }}
-                    className="w-full md:w-1/2 relative aspect-[3/4] md:aspect-square"
+                    className="w-full md:w-1/2 relative aspect-[4/5] md:aspect-square"
                 >
-                    <div className="absolute inset-0 border border-white/10 translate-x-4 translate-y-4 z-0" />
+                    <div className="absolute inset-0 border border-white/10 translate-x-3 translate-y-3 md:translate-x-4 md:translate-y-4 z-0" />
                     <div className="absolute inset-0 bg-neutral-800 z-10 overflow-hidden grayscale hover:grayscale-0 transition-all duration-700">
                         {DJ_IMAGES.map((src, index) => (
                             <motion.div
@@ -43,6 +43,7 @@ export function About() {
                                     src={src}
                                     alt={`DJ Manual Duckbass ${index + 1}`}
                                     fill
+                                    sizes="(min-width: 768px) 50vw, 100vw"
                                     className="object-cover"
                                     priority={index === 0}
                                 />
@@ -57,7 +58,7 @@ export function About() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
                     transition={{ duration: 0.8, delay: 0.2 }}
-                    className="w-full md:w-1/2 space-y-8"
+                    className="w-full md:w-1/2 space-y-5 md:space-y-8"
                 >
                     <h2 className="text-4xl md:text-6xl font-heading font-bold uppercase tracking-tighter">
                         Beyond <span className="text-neutral-500">The Mix</span>

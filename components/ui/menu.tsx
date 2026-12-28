@@ -37,12 +37,13 @@ export function FullScreenMenu({ isOpen, onClose }: MenuProps) {
                 >
                     <button
                         onClick={onClose}
-                        className="absolute top-8 right-8 text-white/50 hover:text-white transition-colors"
+                        aria-label="Menü schließen"
+                        className="absolute top-2 right-3 p-1 md:top-8 md:right-8 md:p-0 text-white/50 hover:text-white transition-colors"
                     >
                         <X size={40} />
                     </button>
 
-                    <nav className="flex flex-col items-center space-y-8" aria-label="Main navigation">
+                    <nav className="flex flex-col items-center space-y-6 md:space-y-8 [@media(max-height:500px)]:!space-y-2" aria-label="Main navigation">
                         {MENU_ITEMS.map((item, index) => (
                             <motion.div
                                 key={item.href}
@@ -54,7 +55,7 @@ export function FullScreenMenu({ isOpen, onClose }: MenuProps) {
                                 <Link
                                     href={item.href}
                                     onClick={onClose}
-                                    className="text-5xl md:text-7xl font-heading font-black text-white hover:text-neutral-500 transition-colors uppercase tracking-tighter"
+                                    className="text-5xl md:text-7xl [@media(max-height:500px)]:!text-4xl font-heading font-black text-white hover:text-neutral-500 transition-colors uppercase tracking-tighter"
                                 >
                                     {item.label}
                                 </Link>
@@ -66,10 +67,10 @@ export function FullScreenMenu({ isOpen, onClose }: MenuProps) {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.5 }}
-                        className="absolute bottom-12 flex space-x-6 text-neutral-500 uppercase tracking-widest text-sm"
+                        className="absolute bottom-8 md:bottom-12 [@media(max-height:500px)]:!bottom-3 flex space-x-6 text-neutral-500 uppercase tracking-widest text-sm"
                     >
-                        <a href="#" className="hover:text-white transition-colors">Instagram</a>
-                        <a href="#" className="hover:text-white transition-colors">SoundCloud</a>
+                        <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" className="py-3 hover:text-white transition-colors">Instagram</a>
+                        <a href={SOCIAL_LINKS.soundcloud} target="_blank" rel="noopener noreferrer" className="py-3 hover:text-white transition-colors">SoundCloud</a>
                     </motion.div>
                 </motion.div>
             )}
