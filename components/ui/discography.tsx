@@ -35,8 +35,8 @@ export function Discography() {
     };
 
     return (
-        <section id="music" className="py-24 px-4 bg-black text-white relative z-10">
-            <div className="max-w-7xl mx-auto space-y-16">
+        <section id="music" className="py-20 md:py-24 px-4 bg-black text-white relative z-10">
+            <div className="max-w-7xl mx-auto space-y-8 md:space-y-16">
 
                 {/* Section Header */}
                 <motion.div
@@ -44,7 +44,7 @@ export function Discography() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.8 }}
-                    className="flex flex-col md:flex-row justify-between items-end border-b border-neutral-800 pb-8"
+                    className="flex flex-col md:flex-row justify-between items-start md:items-end gap-2 border-b border-neutral-800 pb-6 md:pb-8"
                 >
                     <h2 className="text-5xl md:text-8xl font-black font-heading uppercase tracking-tighter">
                         RELEASES
@@ -58,12 +58,12 @@ export function Discography() {
                     initial="hidden"
                     whileInView="show"
                     viewport={{ once: true, margin: "-100px" }}
-                    className="grid grid-cols-1 md:grid-cols-3 gap-6 h-auto md:h-[600px]"
+                    className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 h-auto md:h-[600px]"
                 >
                     {/* Main Featured Release (Large Card) */}
                     <motion.article
                         variants={item}
-                        className="md:col-span-2 md:row-span-2 relative group overflow-hidden rounded-3xl bg-neutral-900 shadow-2xl"
+                        className="min-h-[26rem] md:min-h-0 md:col-span-2 md:row-span-2 relative group overflow-hidden rounded-3xl bg-neutral-900 shadow-2xl"
                         whileHover={{ scale: 1.01 }}
                         transition={{ duration: 0.5, ease: "easeOut" }}
                     >
@@ -90,9 +90,9 @@ export function Discography() {
                         </div>
 
                         {/* Content Container */}
-                        <div className="absolute bottom-8 left-8 right-8 space-y-3 z-10">
+                        <div className="absolute bottom-6 left-6 right-28 md:bottom-8 md:left-8 md:right-8 space-y-3 z-10">
                             {/* Label Badge */}
-                            <span className="inline-block px-4 py-2 bg-white/95 backdrop-blur-sm text-black text-xs font-bold uppercase tracking-[0.2em] rounded-full shadow-lg">
+                            <span className="inline-block whitespace-nowrap px-4 py-2 bg-white/95 backdrop-blur-sm text-black text-xs font-bold uppercase tracking-[0.2em] rounded-full shadow-lg">
                                 {RELEASES.latest.label}
                             </span>
 
@@ -102,7 +102,7 @@ export function Discography() {
                             </h3>
 
                             {/* Subtitle */}
-                            <p className="text-neutral-400 text-sm font-mono tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <p className="text-neutral-400 hidden md:block text-sm font-mono tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                                 Jetzt Anhören →
                             </p>
                         </div>
@@ -111,14 +111,14 @@ export function Discography() {
                         <button
                             onClick={() => handlePlay(RELEASES.latest)}
                             aria-label={`Play ${RELEASES.latest.title}`}
-                            className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 z-20 cursor-pointer"
+                            className="absolute inset-0 flex items-end justify-end p-6 md:items-center md:justify-center md:p-0 [@media(hover:hover)]:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-all duration-500 z-20 cursor-pointer"
                         >
                             <motion.div
-                                className="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-2xl"
+                                className="w-16 h-16 md:w-20 md:h-20 bg-white rounded-full flex items-center justify-center shadow-2xl"
                                 whileHover={{ scale: 1.1 }}
                                 whileTap={{ scale: 0.95 }}
                             >
-                                <Play className="w-9 h-9 text-black fill-current ml-1" />
+                                <Play className="w-7 h-7 md:w-9 md:h-9 text-black fill-current ml-1" />
                             </motion.div>
                         </button>
                     </motion.article>
@@ -128,7 +128,7 @@ export function Discography() {
                         <motion.article
                             key={index}
                             variants={item}
-                            className="relative group overflow-hidden rounded-3xl bg-neutral-900 shadow-xl cursor-pointer"
+                            className={`${release.published ? "min-h-[14rem]" : "min-h-[11rem]"} md:min-h-0 relative group overflow-hidden rounded-3xl bg-neutral-900 shadow-xl cursor-pointer`}
                             whileHover={{ scale: 1.03 }}
                             transition={{ duration: 0.4, ease: "easeOut" }}
                             onClick={() => {
@@ -174,7 +174,7 @@ export function Discography() {
 
                             {/* Play Overlay (for published tracks) */}
                             {release.published && (
-                                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <div className="absolute inset-0 flex items-end justify-end p-6 md:items-center md:justify-center md:p-0 [@media(hover:hover)]:opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                                     <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/50">
                                         <Play className="w-6 h-6 text-white fill-current ml-1" />
                                     </div>
