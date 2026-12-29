@@ -79,7 +79,7 @@ export function Contact() {
     };
 
     return (
-        <section id="contact" className="relative bg-black px-4 py-20 text-white md:px-8 md:py-28">
+        <section id="contact" tabIndex={-1} className="focus:outline-none relative bg-black px-4 py-20 text-white md:px-8 md:py-28">
             <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:gap-16">
                 <div className="min-w-0 space-y-6">
                     <h2 className="font-heading text-4xl font-bold uppercase md:text-6xl">Booking</h2>
@@ -101,7 +101,7 @@ export function Contact() {
                     <label className="min-w-0" htmlFor="booking-email">E-Mail
                         <input id="booking-email" name="email" type="email" required maxLength={150} autoComplete="email" className={FIELD} />
                     </label>
-                    <label className="min-w-0" htmlFor="booking-date">Datum
+                    <label className="min-w-0" htmlFor="booking-date">Datum <span className="font-normal text-neutral-400">(optional)</span>
                         <input id="booking-date" name="date" type="date" className={`${FIELD} appearance-none`} />
                     </label>
                     <label className="min-w-0" htmlFor="booking-place">Ort
@@ -116,10 +116,10 @@ export function Contact() {
                             <option>Etwas anderes</option>
                         </select>
                     </label>
-                    <label className="min-w-0 sm:col-span-2" htmlFor="booking-message">Nachricht
+                    <label className="min-w-0 sm:col-span-2" htmlFor="booking-message">Nachricht <span className="font-normal text-neutral-400">(optional)</span>
                         <textarea id="booking-message" name="message" rows={4} maxLength={1000} className={`${FIELD} h-auto py-3`} />
                     </label>
-                    <button type="submit" disabled={status === "sending"} className="h-14 rounded-full bg-white px-8 text-lg font-bold text-black transition-colors hover:bg-neutral-200 disabled:opacity-60 sm:col-span-2">
+                    <button type="submit" aria-disabled={status === "sending"} className="h-14 rounded-full bg-white px-8 text-lg font-bold text-black transition-colors hover:bg-neutral-200 aria-disabled:opacity-60 sm:col-span-2">
                         {status === "sending" ? "Wird gesendet …" : "Anfrage senden"}
                     </button>
 
@@ -139,7 +139,7 @@ export function Contact() {
                                 </p>
                                 <div className="flex flex-wrap gap-3">
                                     <a href={gmailUrl} target="_blank" rel="noopener noreferrer" className={SECONDARY_BUTTON}>
-                                        In Gmail öffnen
+                                        In Gmail öffnen<span className="sr-only"> (öffnet in neuem Tab)</span>
                                     </a>
                                     <button type="button" onClick={copyMail} className={SECONDARY_BUTTON}>
                                         {copied ? "Kopiert" : "Text kopieren"}

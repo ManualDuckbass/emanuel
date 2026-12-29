@@ -74,6 +74,20 @@
     @apply bg-black text-foreground;
     overflow-x: hidden;
   }
+
+  /* Visible keyboard focus everywhere; mouse clicks don't show it */
+  :focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Custom Scrollbar for non-Lenis browsers or forced overrides */

@@ -41,7 +41,7 @@ export default function ImpressumPage() {
                             E-Mail:{" "}
                             <a
                                 href="mailto:manualduckbass@hotmail.com"
-                                className="text-white hover:underline"
+                                className="text-white underline hover:no-underline"
                             >
                                 manualduckbass@hotmail.com
                             </a>
@@ -152,7 +152,7 @@ export default function ImpressumPage() {
                                 href="https://www.spotify.com/de/legal/privacy-policy/"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-white hover:underline"
+                                className="text-white underline hover:no-underline"
                             >
                                 Datenschutzerklärung von Spotify
                             </a>
@@ -178,7 +178,7 @@ export default function ImpressumPage() {
                                 href="https://ec.europa.eu/consumers/odr"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-white hover:underline"
+                                className="text-white underline hover:no-underline"
                             >
                                 https://ec.europa.eu/consumers/odr
                             </a>

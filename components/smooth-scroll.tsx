@@ -7,6 +7,9 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     const lenisRef = useRef<Lenis | null>(null);
 
     useEffect(() => {
+        // Visitors who prefer less motion keep the browser's normal scrolling
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
         // Initialize Lenis
         const lenis = new Lenis({
             duration: 1.2,
