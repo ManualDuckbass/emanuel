@@ -49,6 +49,15 @@ export function PersistentPlayer() {
         };
     }, [isOpen, isMinimized]);
 
+    // Leave room below the page so the small player never covers the footer links
+    useEffect(() => {
+        if (!isOpen || !isMinimized) return;
+        document.body.style.paddingBottom = "6rem";
+        return () => {
+            document.body.style.paddingBottom = "";
+        };
+    }, [isOpen, isMinimized]);
+
     if (!activeRelease || !isOpen) return null;
 
     return (

@@ -82,6 +82,24 @@
   }
 }
 
+/* Keeps focused elements clear of the fixed header and the small player */
+html {
+  scroll-padding: 6rem 0;
+}
+
+/* Sections bring their own top padding, so menu links still land at their edge */
+section[id] {
+  scroll-margin-top: -6rem;
+}
+
+/* Windows high contrast mode drops background colours, so buttons need an edge */
+@media (forced-colors: active) {
+  button,
+  a.rounded-full {
+    border: 1px solid ButtonText;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

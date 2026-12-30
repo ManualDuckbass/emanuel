@@ -80,7 +80,7 @@ export function Hero() {
             <div className="absolute inset-0 z-10 bg-black/45" aria-hidden="true" />
 
             {/* Content */}
-            <div className="relative z-20 flex flex-col items-center text-center px-4 max-w-6xl mx-auto space-y-8 md:space-y-12 [@media(max-height:500px)]:!space-y-5">
+            <div className="relative z-20 flex w-full flex-col items-center text-center px-4 max-w-6xl mx-auto space-y-8 md:space-y-12 [@media(max-height:500px)]:!space-y-5">
                 <motion.div
                     initial={{ opacity: 0, y: -50 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -100,14 +100,14 @@ export function Hero() {
                 >
                     {/* Screen readers get the name as words instead of single letters */}
                     <span className="sr-only">Manual Duckbass</span>
-                    <span className="flex justify-center overflow-hidden" aria-hidden="true">
+                    <span className="flex flex-wrap justify-center overflow-hidden" aria-hidden="true">
                         {"MANUAL".split("").map((char, i) => (
                             <motion.span key={i} variants={charVariants} className="inline-block origin-bottom">
                                 {char}
                             </motion.span>
                         ))}
                     </span>
-                    <span className="flex justify-center overflow-hidden" aria-hidden="true">
+                    <span className="flex flex-wrap justify-center overflow-hidden" aria-hidden="true">
                         {"DUCKBASS".split("").map((char, i) => (
                             <motion.span key={i} variants={charVariants} className="text-neutral-400 inline-block origin-bottom">
                                 {char}
@@ -139,7 +139,7 @@ export function Hero() {
                 </motion.div>
             </div>
 
-            <MotionToggle className="absolute bottom-6 right-5 z-30 md:bottom-10 md:right-12" />
+            <MotionToggle className="absolute bottom-6 right-4 z-30 md:bottom-10 md:right-12" />
 
             {/* Footer ticker or scroll indicator */}
             <motion.div
@@ -153,7 +153,7 @@ export function Hero() {
                     transition={paused ? { duration: 0 } : { duration: 2, repeat: Infinity, ease: "easeInOut" }}
                     className="flex flex-col items-center gap-2 opacity-80 bg-transparent"
                 >
-                    <span className="text-xs uppercase tracking-[0.3em] text-white">Scrollen zum Entdecken</span>
+                    <span className="text-xs uppercase tracking-[0.12em] md:tracking-[0.3em] text-white">Scrollen zum Entdecken</span>
                     <ChevronDown aria-hidden="true" className="w-4 h-4 text-white" />
                 </motion.div>
             </motion.div>
