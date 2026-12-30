@@ -1,4 +1,4 @@
-
+import { Footer } from "@/components/ui/footer";
 export const metadata = {
     title: "Impressum",
     description: "Impressum und rechtliche Informationen",
@@ -6,9 +6,10 @@ export const metadata = {
 
 export default function ImpressumPage() {
     return (
-        <main className="min-h-screen bg-black text-white py-24 px-6">
+        <div className="min-h-screen bg-black text-white">
+        <main className="py-24 px-6">
             <div className="max-w-4xl mx-auto">
-                <h1 className="text-5xl md:text-7xl font-black font-heading uppercase mb-12">
+                <h1 className="text-[clamp(2rem,11vw,3rem)] md:text-7xl font-black font-heading uppercase mb-12">
                     Impressum
                 </h1>
 
@@ -41,7 +42,7 @@ export default function ImpressumPage() {
                             E-Mail:{" "}
                             <a
                                 href="mailto:manualduckbass@hotmail.com"
-                                className="text-white hover:underline"
+                                className="text-white underline hover:no-underline"
                             >
                                 manualduckbass@hotmail.com
                             </a>
@@ -152,7 +153,7 @@ export default function ImpressumPage() {
                                 href="https://www.spotify.com/de/legal/privacy-policy/"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-white hover:underline"
+                                className="text-white underline hover:no-underline"
                             >
                                 Datenschutzerklärung von Spotify
                             </a>
@@ -178,7 +179,7 @@ export default function ImpressumPage() {
                                 href="https://ec.europa.eu/consumers/odr"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-white hover:underline"
+                                className="break-words text-white underline hover:no-underline"
                             >
                                 https://ec.europa.eu/consumers/odr
                             </a>
@@ -201,5 +202,7 @@ export default function ImpressumPage() {
                 </div>
             </div>
         </main>
+        <Footer />
+        </div>
     );
 }

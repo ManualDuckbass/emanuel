@@ -25,17 +25,19 @@ const item: Variants = {
     }
 };
 
+import { useMotionPaused } from "@/context/motion-context";
 import { usePlayer } from "@/context/player-context";
 
 export function Discography() {
     const { play } = usePlayer();
+    const { paused } = useMotionPaused();
 
     const handlePlay = (release: any) => {
         play(release);
     };
 
     return (
-        <section id="music" className="py-20 md:py-24 px-4 bg-black text-white relative z-10">
+        <section id="music" tabIndex={-1} className="focus:outline-none py-20 md:py-24 px-4 bg-black text-white relative z-10">
             <div className="max-w-7xl mx-auto space-y-8 md:space-y-16">
 
                 {/* Section Header */}
@@ -49,7 +51,7 @@ export function Discography() {
                     <h2 className="text-5xl md:text-8xl font-black font-heading uppercase tracking-tighter">
                         RELEASES
                     </h2>
-                    <span className="text-neutral-500 mb-2 font-mono text-sm tracking-widest uppercase">Diskografie</span>
+                    <span className="text-neutral-400 mb-2 font-mono text-sm tracking-widest uppercase">Diskografie</span>
                 </motion.div>
 
                 {/* Bento Grid Layout */}
@@ -70,7 +72,7 @@ export function Discography() {
                         {/* Background Image */}
                         <img
                             src={RELEASES.latest.image}
-                            alt={`${RELEASES.latest.title} - Album Cover`}
+                            alt=""
                             className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-all duration-700 group-hover:scale-105"
                         />
 
@@ -102,7 +104,7 @@ export function Discography() {
                             </h3>
 
                             {/* Subtitle */}
-                            <p className="text-neutral-400 hidden md:block text-sm font-mono tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <p aria-hidden="true" className="text-neutral-400 hidden md:block text-sm font-mono tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                                 Jetzt Anhören →
                             </p>
                         </div>
@@ -110,10 +112,11 @@ export function Discography() {
                         {/* Play Button */}
                         <button
                             onClick={() => handlePlay(RELEASES.latest)}
-                            aria-label={`Play ${RELEASES.latest.title}`}
-                            className="absolute inset-0 flex items-end justify-end p-6 md:items-center md:justify-center md:p-0 [@media(hover:hover)]:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-all duration-500 z-20 cursor-pointer"
+                            aria-label={`${RELEASES.latest.title} abspielen`}
+                            className="absolute inset-0 flex items-end justify-end p-6 md:items-center md:justify-center md:p-0 [@media(hover:hover)]:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-all duration-500 z-20 cursor-pointer rounded-3xl focus-visible:-outline-offset-4"
                         >
                             <motion.div
+                                tabIndex={-1}
                                 className="w-16 h-16 md:w-20 md:h-20 bg-white rounded-full flex items-center justify-center shadow-2xl"
                                 whileHover={{ scale: 1.1 }}
                                 whileTap={{ scale: 0.95 }}
@@ -128,20 +131,15 @@ export function Discography() {
                         <motion.article
                             key={index}
                             variants={item}
-                            className="min-h-[14rem] md:min-h-0 relative group overflow-hidden rounded-3xl bg-neutral-900 shadow-xl cursor-pointer"
+                            className="min-h-[14rem] md:min-h-0 relative group overflow-hidden rounded-3xl bg-neutral-900 shadow-xl"
                             whileHover={{ scale: 1.03 }}
                             transition={{ duration: 0.4, ease: "easeOut" }}
-                            onClick={() => {
-                                if (release.published) {
-                                    handlePlay(release);
-                                }
-                            }}
                         >
                             {/* Background Image for smaller cards */}
                             {release.published && (
                                 <img
                                     src={release.image}
-                                    alt={`${release.title} - Cover`}
+                                    alt=""
                                     className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 transition-all duration-500"
                                 />
                             )}
@@ -162,8 +160,8 @@ export function Discography() {
                                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                                     <motion.div
                                         className="w-16 h-16 rounded-full border-4 border-white/10 border-t-white/60"
-                                        animate={{ rotate: 360 }}
-                                        transition={{
+                                        animate={paused ? { rotate: 0 } : { rotate: 360 }}
+                                        transition={paused ? { duration: 0 } : {
                                             duration: 2,
                                             repeat: Infinity,
                                             ease: "linear"
@@ -174,11 +172,16 @@ export function Discography() {
 
                             {/* Play Overlay (for published tracks) */}
                             {release.published && (
-                                <div className="absolute inset-0 flex items-end justify-end p-6 md:items-center md:justify-center md:p-0 [@media(hover:hover)]:opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <button
+                                    type="button"
+                                    onClick={() => handlePlay(release)}
+                                    aria-label={`${release.title} abspielen`}
+                                    className="absolute inset-0 z-20 flex items-end justify-end rounded-3xl p-6 md:items-center md:justify-center md:p-0 [@media(hover:hover)]:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:-outline-offset-4 transition-opacity duration-300"
+                                >
                                     <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/50">
                                         <Play className="w-6 h-6 text-white fill-current ml-1" />
                                     </div>
-                                </div>
+                                </button>
                             )}
 
                             {/* Title */}

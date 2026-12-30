@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ExternalLink, Play, X } from "lucide-react";
 import { SPOTIFY_PLAYLIST } from "@/lib/config";
+import { useMotionPaused } from "@/context/motion-context";
 import { usePlayer } from "@/context/player-context";
 
 // The open ring from the logo, repeated like the grooves of a record
@@ -57,6 +58,21 @@ export function Playlist() {
     // Never let a SoundCloud set and the playlist play over each other
     if (setIsPlaying && open) setOpen(false);
 
+    const { paused } = useMotionPaused();
+    const fromCover = useRef(false);
+    const playerRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const player = playerRef.current;
+        if (!open || !player) return;
+        // On phones the player opens below the button, so bring it into view
+        player.scrollIntoView({ behavior: paused ? "auto" : "smooth", block: "nearest" });
+        // The round play button is replaced by the player, so keep the keyboard position here
+        if (fromCover.current) player.focus({ preventScroll: true });
+        fromCover.current = false;
+        // Only when the player opens, not when the motion setting changes
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [open]);
+
     const listen = () => {
         closeSet();
         setOpen(true);
@@ -65,7 +81,7 @@ export function Playlist() {
     const { id } = SPOTIFY_PLAYLIST;
 
     return (
-        <section id="playlist" className="relative z-10 bg-black px-4 py-20 text-white md:py-24">
+        <section id="playlist" tabIndex={-1} className="focus:outline-none relative z-10 bg-black px-4 py-20 text-white md:py-24">
             <div className="mx-auto max-w-7xl space-y-8 md:space-y-16">
                 <motion.div
                     initial={{ opacity: 0, x: -50 }}
@@ -75,7 +91,7 @@ export function Playlist() {
                     className="flex flex-col items-start justify-between gap-2 border-b border-neutral-800 pb-6 md:flex-row md:items-end md:pb-8"
                 >
                     <h2 className="font-heading text-5xl font-black uppercase tracking-tighter md:text-8xl">Playlist</h2>
-                    <span className="mb-2 font-mono text-sm uppercase tracking-widest text-neutral-500">Auf Spotify</span>
+                    <span className="mb-2 font-mono text-sm uppercase tracking-widest text-neutral-400">Auf Spotify</span>
                 </motion.div>
 
                 <motion.div
@@ -98,7 +114,7 @@ export function Playlist() {
                                 onClick={open ? () => setOpen(false) : listen}
                                 className="inline-flex h-14 items-center gap-3 rounded-full bg-white px-8 text-lg font-bold text-black transition-colors hover:bg-neutral-200"
                             >
-                                {open ? <X className="h-5 w-5" /> : <Play className="h-5 w-5 fill-current" />}
+                                {open ? <X aria-hidden="true" className="h-5 w-5" /> : <Play aria-hidden="true" className="h-5 w-5 fill-current" />}
                                 {open ? "Player schließen" : "Playlist anhören"}
                             </button>
                             <a
@@ -108,7 +124,8 @@ export function Playlist() {
                                 className="inline-flex h-12 items-center gap-2 font-bold underline decoration-1 underline-offset-8"
                             >
                                 In Spotify öffnen
-                                <ExternalLink className="h-4 w-4" />
+                                <span className="sr-only"> (öffnet in neuem Tab)</span>
+                                <ExternalLink aria-hidden="true" className="h-4 w-4" />
                             </a>
                         </div>
                         <p className="max-w-md text-sm text-neutral-400">
@@ -119,12 +136,12 @@ export function Playlist() {
 
                     <div className="relative flex min-h-[340px] sm:min-h-[420px] items-center justify-center overflow-hidden p-4 sm:p-10">
                         <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_35%)] lg:[mask-image:linear-gradient(to_right,transparent,black_45%)]">
-                            <Record spinning={open} />
+                            <Record spinning={open && !paused} />
                         </div>
                         {open ? (
                             <motion.div
-                                // On phones the player opens below the button, so bring it into view
-                                ref={(player) => player?.scrollIntoView({ behavior: "smooth", block: "nearest" })}
+                                ref={playerRef}
+                                tabIndex={-1}
                                 initial={{ opacity: 0, scale: 0.92 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 transition={{ duration: 0.4, ease: "easeOut" }}
@@ -142,11 +159,14 @@ export function Playlist() {
                         ) : (
                             <button
                                 type="button"
-                                onClick={listen}
+                                onClick={() => {
+                                    fromCover.current = true;
+                                    listen();
+                                }}
                                 aria-label="Playlist anhören"
                                 className="relative flex h-24 w-24 items-center justify-center rounded-full bg-white text-black transition-transform duration-300 hover:scale-110"
                             >
-                                <Play className="ml-1 h-10 w-10 fill-current" />
+                                <Play aria-hidden="true" className="ml-1 h-10 w-10 fill-current" />
                             </button>
                         )}
                     </div>

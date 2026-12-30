@@ -3,6 +3,8 @@ import { ChevronDown } from "lucide-react";
 import { motion, useMotionValue, useTransform } from "framer-motion";
 import Beams from "@/components/Beams";
 import { useRef } from "react";
+import { MotionToggle } from "@/components/ui/motion-toggle";
+import { useMotionPaused } from "@/context/motion-context";
 import { usePlayer } from "@/context/player-context";
 import { RELEASES } from "@/lib/config";
 import type { Variants } from "framer-motion";
@@ -65,26 +67,27 @@ const charVariants: Variants = {
 
 export function Hero() {
     const { play } = usePlayer();
+    const { paused } = useMotionPaused();
 
     return (
         <section className="relative min-h-[100svh] py-20 md:py-0 [@media(max-height:500px)]:!py-20 w-full flex items-center justify-center overflow-hidden bg-black">
             {/* Wave Background */}
             <div className="absolute inset-0 z-0" aria-hidden="true">
-                <Beams />
+                <Beams paused={paused} />
             </div>
 
-            {/* Darkens the beams on small screens so the text stays readable */}
-            <div className="absolute inset-0 z-10 bg-black/45 md:hidden" aria-hidden="true" />
+            {/* Darkens the beams so the text stays readable */}
+            <div className="absolute inset-0 z-10 bg-black/45" aria-hidden="true" />
 
             {/* Content */}
-            <div className="relative z-20 flex flex-col items-center text-center px-4 max-w-6xl mx-auto space-y-8 md:space-y-12 [@media(max-height:500px)]:!space-y-5">
+            <div className="relative z-20 flex w-full flex-col items-center text-center px-4 max-w-6xl mx-auto space-y-8 md:space-y-12 [@media(max-height:500px)]:!space-y-5">
                 <motion.div
                     initial={{ opacity: 0, y: -50 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 1 }}
                     className="space-y-2"
                 >
-                    <span className="text-xs md:text-sm uppercase tracking-[0.3em] md:tracking-[0.5em] text-neutral-300 md:text-neutral-500 font-heading font-black">
+                    <span className="text-xs md:text-sm uppercase tracking-[0.3em] md:tracking-[0.5em] text-neutral-300 font-heading font-black">
                         Offizielle Website
                     </span>
                 </motion.div>
@@ -95,20 +98,22 @@ export function Hero() {
                     variants={titleVariants}
                     className="text-[clamp(3rem,16.5vw,6rem)] md:text-9xl [@media(max-height:500px)]:!text-7xl font-black font-heading text-white uppercase tracking-tighter leading-[0.85] perspective-1000"
                 >
-                    <div className="flex justify-center overflow-hidden">
+                    {/* Screen readers get the name as words instead of single letters */}
+                    <span className="sr-only">Manual Duckbass</span>
+                    <span className="flex flex-wrap justify-center overflow-hidden" aria-hidden="true">
                         {"MANUAL".split("").map((char, i) => (
                             <motion.span key={i} variants={charVariants} className="inline-block origin-bottom">
                                 {char}
                             </motion.span>
                         ))}
-                    </div>
-                    <div className="flex justify-center overflow-hidden">
+                    </span>
+                    <span className="flex flex-wrap justify-center overflow-hidden" aria-hidden="true">
                         {"DUCKBASS".split("").map((char, i) => (
-                            <motion.span key={i} variants={charVariants} className="text-neutral-400 md:text-neutral-500 inline-block origin-bottom">
+                            <motion.span key={i} variants={charVariants} className="text-neutral-400 inline-block origin-bottom">
                                 {char}
                             </motion.span>
                         ))}
-                    </div>
+                    </span>
                 </motion.h1>
 
                 <motion.p
@@ -118,8 +123,8 @@ export function Hero() {
                     className="text-lg md:text-2xl text-neutral-300 max-w-2xl mx-auto leading-relaxed font-light tracking-wide"
                 >
                     Tech House · Techno · Dubstep
-                    <span className="block text-balance text-white/60">Ein Sound, der sich nicht auf ein Genre festlegt.</span>
-                    <span className="block text-white/60">Hör selbst.</span>
+                    <span className="block text-balance text-white/80">Ein Sound, der sich nicht auf ein Genre festlegt.</span>
+                    <span className="block text-white/80">Hör selbst.</span>
                 </motion.p>
 
                 <motion.div
@@ -134,20 +139,22 @@ export function Hero() {
                 </motion.div>
             </div>
 
+            <MotionToggle className="absolute bottom-6 right-4 z-30 md:bottom-10 md:right-12" />
+
             {/* Footer ticker or scroll indicator */}
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 3, duration: 1 }}
-                className="absolute bottom-6 md:bottom-12 left-0 w-full flex [@media(max-height:600px)]:hidden justify-center z-20 bg-transparent"
+                className="absolute bottom-6 md:bottom-12 left-0 w-full flex [@media(max-height:600px)]:hidden justify-center z-20 bg-transparent pointer-events-none"
             >
                 <motion.div
-                    animate={{ y: [0, 10, 0] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                    className="flex flex-col items-center gap-2 opacity-50 bg-transparent"
+                    animate={paused ? { y: 0 } : { y: [0, 10, 0] }}
+                    transition={paused ? { duration: 0 } : { duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                    className="flex flex-col items-center gap-2 opacity-80 bg-transparent"
                 >
-                    <span className="text-xs uppercase tracking-[0.3em] text-white">Scrollen zum Entdecken</span>
-                    <ChevronDown className="w-4 h-4 text-white" />
+                    <span className="text-xs uppercase tracking-[0.12em] md:tracking-[0.3em] text-white">Scrollen zum Entdecken</span>
+                    <ChevronDown aria-hidden="true" className="w-4 h-4 text-white" />
                 </motion.div>
             </motion.div>
         </section>

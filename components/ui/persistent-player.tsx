@@ -3,10 +3,39 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink, Minimize2, Maximize2 } from "lucide-react";
 import { usePlayer } from "@/context/player-context";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { useMotionPaused } from "@/context/motion-context";
+import { useModal } from "@/lib/use-modal";
 
 export function PersistentPlayer() {
     const { activeRelease, isMinimized, isOpen, close, minimize, maximize } = usePlayer();
+
+    const { paused } = useMotionPaused();
+    const playerRef = useRef<HTMLDivElement>(null);
+    const toggleRef = useRef<HTMLButtonElement>(null);
+
+    const openerRef = useRef<Element | null>(null);
+
+    // Has to run before useModal moves the focus
+    useEffect(() => {
+        if (isOpen) openerRef.current = document.activeElement;
+    }, [isOpen]);
+
+    useModal(playerRef, isOpen && !isMinimized, () => {
+        minimize();
+        toggleRef.current?.focus();
+    });
+
+    // Give focus back once the player closes.
+    // Has to clean up after useModal, which makes the page focusable again.
+    useEffect(() => {
+        if (!isOpen) return;
+        return () => {
+            if (document.activeElement === document.body && openerRef.current instanceof HTMLElement) {
+                openerRef.current.focus({ preventScroll: true });
+            }
+        };
+    }, [isOpen]);
 
     // Lock scroll when modal is open and maximized
     useEffect(() => {
@@ -20,14 +49,25 @@ export function PersistentPlayer() {
         };
     }, [isOpen, isMinimized]);
 
+    // Leave room below the page so the small player never covers the footer links
+    useEffect(() => {
+        if (!isOpen || !isMinimized) return;
+        document.body.style.paddingBottom = "6rem";
+        return () => {
+            document.body.style.paddingBottom = "";
+        };
+    }, [isOpen, isMinimized]);
+
     if (!activeRelease || !isOpen) return null;
 
     return (
-        <AnimatePresence mode="wait">
+        // No mode="wait" here: it would remount the player when minimizing and restart the music
+        <AnimatePresence>
             {/* Backdrop - Only visible when maximized */}
             {!isMinimized && (
                 <motion.div
                     key="backdrop"
+                    data-modal-backdrop
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
@@ -39,53 +79,17 @@ export function PersistentPlayer() {
             {/* Player Container */}
             <motion.div
                 key="player"
-                initial={{
-                    opacity: 0,
-                    scale: 0.95,
-                    top: "50%",
-                    left: "50%",
-                    x: "-50%",
-                    y: "-50%",
-                    borderRadius: "1.5rem"
-                }}
-                animate={
-                    isMinimized
-                        ? {
-                            width: "min(320px, calc(100vw - 2rem))",
-                            height: "auto",
-                            bottom: "calc(1rem + env(safe-area-inset-bottom))",
-                            right: "auto",
-                            top: "auto",
-                            left: "50%",
-                            x: "-50%",
-                            y: "0%",
-                            scale: 1,
-                            borderRadius: "1rem", // Reduced from 2rem
-                            position: "fixed",
-                            backgroundColor: "rgba(23, 23, 23, 0.6)",
-                            backdropFilter: "blur(12px)",
-                            opacity: 1
-                        } // Minimized styles
-                        : {
-                            width: "100%",
-                            maxWidth: "min(48rem, calc(100vw - 2rem))",
-                            height: "auto",
-                            top: "50%",
-                            left: "50%",
-                            x: "-50%",
-                            y: "-50%",
-                            bottom: "auto",
-                            right: "auto",
-                            scale: 1,
-                            borderRadius: "1.5rem",
-                            position: "fixed",
-                            backgroundColor: "rgba(23, 23, 23, 1)",
-                            backdropFilter: "blur(0px)",
-                            opacity: 1
-                        } // Maximized styles
-                }
-                transition={{ type: "spring", duration: 0.6, bounce: 0.2 }}
-                className={`z-[101] border border-white/10 shadow-2xl overflow-hidden`}
+                ref={playerRef}
+                role={isMinimized ? "region" : "dialog"}
+                aria-modal={isMinimized ? undefined : true}
+                aria-label={`Player: ${activeRelease.title}`}
+                tabIndex={-1}
+                initial={{ opacity: 0, scale: 0.95, x: "-50%", y: "-50%" }}
+                animate={{ opacity: 1, scale: 1, x: "-50%", y: isMinimized ? "0%" : "-50%" }}
+                transition={{ type: "spring", duration: 0.6, bounce: 0.2, y: { duration: 0 } }}
+                className={`fixed left-1/2 z-[101] border border-white/10 shadow-2xl overflow-hidden focus:outline-none ${isMinimized
+                    ? "bottom-[calc(1rem+env(safe-area-inset-bottom))] w-[min(320px,calc(100vw-2rem))] rounded-2xl bg-neutral-900/60 backdrop-blur-md"
+                    : "top-1/2 w-full max-w-[min(48rem,calc(100vw-2rem))] rounded-3xl bg-neutral-900"}`}
             >
                 {/* Noise Texture */}
                 <div className="absolute inset-0 opacity-[0.03] mix-blend-overlay pointer-events-none"
@@ -102,13 +106,13 @@ export function PersistentPlayer() {
                         <div className="flex items-center gap-3 overflow-hidden">
                             {/* Tiny Cover for Minimized */}
                             {isMinimized && (
-                                <img src={activeRelease.image} alt="Cover" className="w-8 h-8 rounded-md object-cover flex-shrink-0" />
+                                <img src={activeRelease.image} alt="" className="w-8 h-8 rounded-md object-cover flex-shrink-0" />
                             )}
 
                             <div className="min-w-0">
                                 <span className={`text-xs font-mono text-neutral-400 uppercase tracking-widest flex items-center gap-2 ${isMinimized ? 'mb-0' : 'mb-2'}`}>
-                                    {!isMinimized && <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />}
-                                    {isMinimized ? '' : 'Now Playing'}
+                                    {!isMinimized && <span className={`w-2 h-2 rounded-full bg-green-500 ${paused ? "" : "animate-pulse"}`} />}
+                                    {isMinimized ? '' : <span lang="en">Now Playing</span>}
                                 </span>
                                 <h3 className={`font-black font-heading uppercase tracking-tight text-white truncate ${isMinimized ? 'text-sm' : 'text-xl md:text-2xl'}`}>
                                     {activeRelease.title}
@@ -119,10 +123,11 @@ export function PersistentPlayer() {
                         <div className="flex items-center gap-1">
                             {/* Minimize/Maximize Button */}
                             <button
+                                ref={toggleRef}
                                 onClick={isMinimized ? maximize : minimize}
                                 className="p-3 md:p-2 rounded-full hover:bg-white/10 transition-colors group"
                                 aria-label={isMinimized ? "Player vergrößern" : "Player verkleinern"}
-                                title={isMinimized ? "Expand" : "Minimize"}
+                                title={isMinimized ? "Player vergrößern" : "Player verkleinern"}
                             >
                                 {isMinimized ? (
                                     <Maximize2 className="w-4 h-4 text-neutral-400 group-hover:text-white" />
@@ -136,7 +141,7 @@ export function PersistentPlayer() {
                                 onClick={close}
                                 className="p-3 md:p-2 rounded-full hover:bg-white/10 transition-colors group"
                                 aria-label="Player schließen"
-                                title="Close Player"
+                                title="Player schließen"
                             >
                                 <X className={`text-neutral-400 group-hover:text-white ${isMinimized ? 'w-4 h-4' : 'w-6 h-6'}`} />
                             </button>
@@ -144,9 +149,10 @@ export function PersistentPlayer() {
                     </div>
 
                     {/* Iframe Container - Hidden or styled differently based on state if needed, but we keep it mounted to persist audio */}
-                    <div className={`relative bg-black/50 transition-all duration-300 ${isMinimized ? 'h-0 opacity-0 overflow-hidden' : 'p-4 md:p-8 [@media(max-height:500px)]:p-3'}`}>
+                    <div inert={isMinimized} className={`relative bg-black/50 transition-all duration-300 ${isMinimized ? 'h-0 opacity-0 overflow-hidden' : 'p-4 md:p-8 [@media(max-height:500px)]:p-3'}`}>
                         <div className="rounded-xl overflow-hidden shadow-lg border border-white/5 bg-black">
                             <iframe
+                                title={`SoundCloud-Player: ${activeRelease.title}`}
                                 width="100%"
                                 height="300"
                                 className="h-[min(300px,50svh)]"
@@ -177,7 +183,8 @@ export function PersistentPlayer() {
                                 className="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors uppercase tracking-widest font-bold group"
                             >
                                 Auf SoundCloud anhören
-                                <ExternalLink className="w-4 h-4 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
+                                <span className="sr-only"> (öffnet in neuem Tab)</span>
+                                <ExternalLink aria-hidden="true" className="w-4 h-4 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
                             </a>
                         </div>
                     )}
